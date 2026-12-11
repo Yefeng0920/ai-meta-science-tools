@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Methods and definitions</title>
+
+<script src="site_libs/header-attrs-2.11/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+<link rel="stylesheet" href="styles.css" type="text/css" />
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark it active
+  menuAnchor.tab('show');
+
+  // if it's got a parent navbar menu mark it active as well
+  menuAnchor.closest('li.dropdown').addClass('active');
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before {
+  content: "";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "&#xe258;";
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Agentic AI meta-scientists</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        <li>
+  <a href="index.html">Directory</a>
+</li>
+<li>
+  <a href="methods.html">Methods</a>
+</li>
+<li>
+  <a href="contributing.html">Contribute</a>
+</li>
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Methods and definitions</h1>
+
+</div>
+
+<div id="TOC">
+<ul>
+<li><a href="#how-the-directory-was-assembled"
+id="toc-how-the-directory-was-assembled">How the directory was
+assembled</a>
+<ul>
+<li><a href="#scope-and-selection" id="toc-scope-and-selection">Scope
+and selection</a></li>
+<li><a href="#what-the-labels-mean" id="toc-what-the-labels-mean">What
+the labels mean</a></li>
+<li><a href="#sources-and-evidence"
+id="toc-sources-and-evidence">Sources and evidence</a></li>
+<li><a href="#corrections-and-updates"
+id="toc-corrections-and-updates">Corrections and updates</a></li>
+</ul></li>
+</ul>
+</div>
+
+<div id="how-the-directory-was-assembled" class="section level1">
+<h1>How the directory was assembled</h1>
+<p>This directory is a starting point for people who want to examine
+research with computational tools. It is curated rather than
+comprehensive. We did not conduct a systematic review, and the number of
+entries should not be read as a measure of how much work exists in any
+area.</p>
+<div id="scope-and-selection" class="section level2">
+<h2>Scope and selection</h2>
+<p>We began with systems discussed in the accompanying Perspective and
+searched for their original papers, project websites and developer
+repositories. We also looked for related work on statistical reporting,
+image integrity, scientific claims, computational reproduction and
+benchmarks for evaluating such systems. The first round of curation
+ended on 22 Nov 2026.</p>
+<p>An entry had to have an identifiable source and a clear role in
+evaluating, verifying, reproducing, synthesizing or improving research.
+We left candidates out when we could not establish what the named system
+was or find enough primary documentation to describe it responsibly.
+Those leads, with reasons for holding them back, are recorded in
+<code>data/candidates_reviewed.csv</code>.</p>
+<p>We use six broad categories: statistical and methodological checking;
+research integrity and publication screening; agentic meta-research;
+scientific claim and manuscript verification; computational
+reproducibility and executable research; and evaluation benchmarks. A
+resource may fit more than one category. The CSV assigns its principal
+use so that readers can filter the directory. We include a small amount
+of supporting infrastructure, such as publication-status metadata, when
+it is directly useful for checking the scientific record. General
+chatbots, ordinary literature-search platforms and systems concerned
+only with making new discoveries are outside the present scope.</p>
+</div>
+<div id="what-the-labels-mean" class="section level2">
+<h2>What the labels mean</h2>
+<p>The entries do different kinds of work. A conventional automated tool
+may recalculate a reported statistic or flag a pattern in an image. An
+AI-assisted tool produces an assessment for a person to review. We use
+<em>agentic</em> for systems that coordinate several steps or tools in
+pursuit of a research-evaluation task. Reproduction initiatives organize
+attempts to check published work; benchmarks provide tasks and scores
+for testing systems. A benchmark should not be mistaken for a tool that
+checks a paper on a user’s behalf.</p>
+<p>These are practical descriptions of current functions, not a ranking
+of sophistication. In particular, an agentic label does not mean that a
+system can make reliable, independent judgments across all aspects of a
+study. The autonomous AI meta-scientist described in the Perspective
+remains a proposed direction.</p>
+</div>
+<div id="sources-and-evidence" class="section level2">
+<h2>Sources and evidence</h2>
+<p>For each included entry, we consulted at least one original
+publication, official project page or developer repository. The dataset
+gives the relevant links, a short account of evaluation evidence and a
+limitation that matters for use or interpretation. The
+<code>evidence_class</code> field distinguishes a peer-reviewed paper
+from a preprint, project documentation or a developer’s own description.
+A peer-reviewed paper about a system is evidence that it was studied; it
+does not validate every feature or establish that the system is now
+publicly available. We report commercial capabilities cautiously when
+the available account comes from the provider.</p>
+<p>The date in <code>last_verified</code> records when an entry was
+reviewed for this release. It is not a guarantee that its website, code
+or access conditions remain unchanged. We did not independently
+reproduce performance results or complete a live check of every link in
+this candidate version. Where access or evaluation could not be
+established, the dataset says so rather than filling the gap by
+inference.</p>
+</div>
+<div id="corrections-and-updates" class="section level2">
+<h2>Corrections and updates</h2>
+<p>Please open an issue or pull request if a link fails, an entry is
+inaccurate, or new evaluation evidence becomes available. Include the
+entry ID, the proposed correction and a primary source where possible. A
+maintainer can then check the source, revise the CSV and record the
+change in <code>CHANGELOG.md</code>. Automated link checks may help
+identify pages that have moved, but they cannot determine whether a
+scientific claim is sound.</p>
+<p>Inclusion in the directory is not an endorsement. A flag from any
+listed system is a reason to examine the underlying evidence, not a
+finding of error or misconduct. Consequential judgments require human
+review and an opportunity to correct or challenge the assessment.</p>
+<p><strong>Disclaimer:</strong> Inclusion is not endorsement. Automated
+flags do not establish misconduct. Unvalidated systems should not make
+autonomous consequential decisions.</p>
+</div>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
