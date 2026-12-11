@@ -1,7 +1,7 @@
 name: "ai-meta-science-tools"
 output_dir: "../docs"
 navbar:
-  title: "AI Meta-Science Tools and Resources"
+  title: "Agentic AI meta-scientists"
   left:
     - text: "Directory"
       href: index.html

@@ -1,18 +1,21 @@
 ---
-title: "AI Meta-Science Tools and Resources"
+title: "Agentic AI meta-scientists as an infrastructure for the science of science"
 ---
 
-*A curated directory of tools, agentic systems and benchmarks for evaluating and improving science.*
+*Tools and resources for checking, reproducing and improving research.*
 
-**Candidate version 0.1.0 · Last curation: 27 October 2026**
+**Curated by Yefeng Yang**  
+**Candidate version 0.1.0 · Entries last reviewed: 22 Nov 2026**
 
-AI meta-science uses computational methods to assess how research is conducted and how reliable its claims are. This directory connects researchers checking their own work, meta-researchers, editors, institutions, funders and AI developers to documented starting points. It distinguishes narrow checks, AI-assisted assessment, coordinated agents, infrastructure and benchmarks. The proposed autonomous AI meta-scientist would integrate these capabilities; no entry here represents that complete vision.
+This directory accompanies our manuscript, *“Agentic AI meta-scientists as an infrastructure for the science of science,”* submitted to *PLOS Biology*. The paper sets out a vision for AI systems that could help science examine and correct itself. Here, we collect examples of tools, research systems and benchmarks that already address parts of that work.
 
-Resources were selected from original publications and official technical sources. Entries summarize evidence and limitations, not endorsements. **Automated flags do not establish misconduct; consequential decisions need human assessment.** Availability and scientific validity can change. See [Methods](methods.html).
+Some resources check reported statistics or scientific images. Others help review manuscripts, reuse computational methods or test whether AI agents can reproduce published results. They differ considerably in what they can do and how well they have been evaluated. The directory is intended for researchers checking their own work, meta-researchers, editors and people developing or assessing new tools. It is a selective collection, and we welcome suggestions and corrections through the [Contribute](contributing.html) page.
 
-## Search the directory
+For each entry, we provide a short description, source links and a note on the available evidence and limitations. Please read a flag as a reason for closer examination, not as a verdict on a paper or its authors. Inclusion here does not imply endorsement. Our selection and terminology are explained under [Methods](methods.html).
 
-Use the search box or the column filters below. The details column contains evidence, limitations and source links. On a narrow screen, scroll horizontally.
+## Browse the directory
+
+Search by name or keyword, or use the filters above each column. The **Details** column links to the resource, its publication and code where available. On a narrow screen, scroll sideways to see all columns.
 
 ```{r directory, echo=FALSE, message=FALSE, warning=FALSE}
 source('../R/validate_data.R')
@@ -23,4 +26,8 @@ shown <- data.frame(Resource=htmltools::htmlEscape(x$name),Summary=htmltools::ht
 DT::datatable(shown,escape=FALSE,rownames=FALSE,filter='top',extensions='Buttons',options=list(pageLength=10,scrollX=TRUE,dom='Bfrtip',buttons=c('csv'),autoWidth=TRUE))
 ```
 
-The full [CSV dataset](tools.csv) and [codebook](CODEBOOK.md) are in the repository. A benchmark measures systems; it is not itself an operational checker.
+You can also download the [full dataset](tools.csv) and read the [codebook](CODEBOOK.md).
+
+## Citing this work
+
+If this directory is useful to your research, please cite the accompanying paper once it is published. Until then, please cite the version of this repository that you used. We will add the paper’s full citation and DOI here when available.
